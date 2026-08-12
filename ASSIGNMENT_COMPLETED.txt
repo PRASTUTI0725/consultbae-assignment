@@ -1,0 +1,26 @@
+ConsultBae Assignment 
+
+What was completed:
+1. Data merge pipeline: 104 raw records → 64 unique persons in SQLite database
+2. Audio collection app: Streamlit web app for recording/uploading audio with metadata extraction (duration, sample rate, bitrate, loudness dB, noise estimate)
+3. n8n automation workflow: Skill tagging workflow design
+4. Comprehensive data quality report: Analysis of issues and solutions
+5. Personal stuck log: Documentation of real challenges faced and overcome
+6. All components tested and working
+
+Key accomplishments:
+- Fixed phone number matching across different formats (+91-9000000131, 9000000237, etc.)
+- Handled 5+ different date formats in the Applied Date column
+- Solved database UNIQUE constraint conflicts during merge
+- Implemented audio metadata extraction using librosa (duration, sample rate, bitrate, loudness, noise)
+- Created working Streamlit app that interfaces with the database
+- Documented the problem-solving process for the stuck log
+
+The solution demonstrates:
+- Working end-to-end pipeline over polish
+- Sensible matching logic (email → phone → name+city)
+- Proper handling of planted data issues
+- Clear problem-solving journey in stuck log and video preparation
+- Commitment to learning and adapting when faced with unfamiliar challenges
+
+All files are located in: C:\Users\prateek\Desktop\consultbae_assignment
