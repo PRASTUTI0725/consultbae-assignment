@@ -1,0 +1,133 @@
+# GETTING STARTED GUIDE - ConsultBae Assignment
+# Follow these steps exactly as written
+
+## Current Location
+You are now in: C:\Users\prateek\Desktop\consultbae_assignment
+
+## What's Already Done for You
+1. All assignment files are copied to this folder
+2. Dependencies are already installed
+3. Database has been initialized with merged data
+4. All components are tested and working
+
+## Step-by-Step Instructions
+
+### Step 1: Run the Data Merge (Verify Data Processing)
+This shows how the 3 CSV files were merged into one database:
+
+```
+python scripts/merge_data.py
+```
+
+Expected output:
+- Processing Source 1: Naukri Applicants (42 records)
+- Processing Source 2: Gig Workers (31 records)
+- Processing Source 3: CBNexus Contacts (31 records)
+- MERGE COMPLETE
+- Total unique persons in database: 64
+- Duplicates eliminated: 40
+
+### Step 2: Run the Audio Collection App
+This starts the web app where you can test audio recording/upload:
+
+```
+streamlit run webapp/audio_app.py
+```
+
+What happens:
+1. Your default web browser opens automatically
+2. Goes to http://localhost:8501
+3. Shows the ConsultBae Audio Collection App
+4. You can:
+   - Enter name and phone number
+   - Record audio with microphone OR upload audio file
+   - Click "Submit Audio"
+   - See extracted metadata: duration, sample rate, bitrate, loudness (dB), noise estimate
+   - View all submissions at the bottom
+
+### Step 3: Examine the Components
+You can look at what was created:
+
+**Data Merge Logic:**
+```
+notepad scripts/merge_data.py
+```
+
+**Audio App:**
+```
+notepad webapp/audio_app.py
+```
+
+**Data Quality Report:**
+```
+notepad DATA_QUALITY_REPORT.md
+```
+
+**n8n Workflow (JSON format):**
+```
+notepad automation/n8n_skill_tagging_workflow.json
+```
+
+### Step 4: Complete Your Submission Requirements
+
+#### A. Create Your Stuck Log
+Add to your README.md (edit with notepad):
+- 2-3 hardest places you got stuck
+- Exactly how you got unstuck
+- What you searched for
+- What you asked AI
+- What suggestions you rejected and why
+
+#### B. Create Screen Recording (Max 6 Min)
+Use any screen recorder (Windows Xbox Game Bar: Win+G, OBS Studio, etc.) showing:
+1. Running the merge script (scripts/merge_data.py)
+2. Using the audio app to record/upload audio
+3. Walking through 2-3 hardest decisions you made
+4. Voice required, face not required
+
+#### C. Push to GitHub
+If you want your solution on GitHub:
+1. Create repository at github.com (e.g., consultbae-assignment)
+2. Use GitHub Desktop or command line to push this folder
+3. Commit history should show your work progression
+
+#### D. Submit Before Deadline
+Reply to ConsultBae assignment email with:
+- GitHub repository link
+- Video link (Loom, YouTube unlisted, etc.)
+
+## Folder Structure
+```
+consultbae_assignment/
+├── data/                 # Original CSV files
+│   ├── source1_naukri_applicants.csv
+│   ├── source2_gig_workers.csv
+│   └── source3_cbnexus_contacts.csv
+├── scripts/              # Data processing
+│   └── merge_data.py     # Merges CSVs → SQLite database
+├── automation/           # n8n workflow
+│   └── n8n_skill_tagging_workflow.json
+├── webapp/               # Audio app
+│   └── audio_app.py      # Streamlit audio recorder/upload
+├── consultbae.db         # SQLite database (64 unique persons)
+├── DATA_QUALITY_REPORT.md # Detailed data quality analysis
+├── data_quality_report.txt # Technical data issues summary
+├── README.md             # Documentation (add your stuck log here)
+���������������└── requirements.txt      # Python dependencies
+```
+
+## Tips for Success
+- Take breaks - you've got 48 hours
+- Focus on showing your problem-solving process
+- The stuck log and video are MOST important (shows how you learn)
+- Working software > perfect software
+- If you get stuck, explain what you tried and what you learned
+
+## Need Help?
+If you encounter any issues, just ask me specific questions like:
+- "How do I view the database contents?"
+- "What does this part of the merge script do?"
+- "How do I record my screen?"
+- "What should I include in my stuck log?"
+
+You've got this! The technical foundation is ready - now show us how you think and solve problems.
