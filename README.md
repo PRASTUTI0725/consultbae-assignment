@@ -135,22 +135,75 @@ Key fields in persons table:
 - **Total Unique Persons**: 64 records
 - **Duplicates Eliminated**: 40 records (61.5% reduction)
 
-## Stuck Log
+# Stuck Log
 
-### 1. [Challenge Name]
-**Problem**: [Describe the problem you faced]
-**What I tried first**: [What you initially attempted]
-**How I got unstuck**: [Explain how you solved it, what you searched for, what you asked, what you rejected]
+## Challenge 1: Phone Number Matching Complexity
 
-### 2. [Challenge Name]
-**Problem**: [Describe the problem you faced]
-**What I tried first**: [What you initially attempted]
-**How I got unstuck**: [Explain how you solved it, what you searched for, what you asked, what you rejected]
+**Problem:**
+The phone numbers were stored in completely different formats across the sources.
 
-### 3. [Challenge Name] (Optional)
-**Problem**: [Describe the problem you faced]
-**What I tried first**: [What you initially attempted]
-**How I got unstuck**: [Explain how you solved it, what you searched for, what you asked, what you rejected]
+* Source 1: `+919**0254` (partially masked), `9000000237`
+* Source 2: No phone numbers
+* Source 3: `9000000268`, `+91-9000000131`, `919000000231`
+
+**What I tried first:**
+I initially tried simple string matching, but it failed because the same phone number could appear with different formatting, such as `+91-`, `91`, or no country code.
+
+**How I got unstuck:**
+I researched phone number normalization and created a function that preserves the leading `+` while stripping all other non-digit characters. I then tested the function using examples from each source to make sure differently formatted numbers could be compared consistently.
+
+I searched for:
+
+> `python phone number normalization international format`
+
+I rejected suggestions to use the complex `phonenumbers` library because it was unnecessary and overkill for this assignment. A simple normalization function was sufficient for the required matching logic.
+
+---
+
+## Challenge 2: Date Format Variability
+
+**Problem:**
+The `Applied Date` column contained more than five different date formats:
+
+* `24-07-2026` → DD-MM-YYYY
+* `2026-08-08` → YYYY-MM-DD
+* `7 Jul 2026` → DD Mon YYYY
+* `07/13/2026` → MM/DD/YYYY
+* `19 Jul 2026` → DD Mon YYYY
+
+**What I tried first:**
+I initially relied on Pandas' automatic date detection. It failed badly for some values and produced incorrect dates, including years such as `2020` instead of `2026`.
+
+**How I got unstuck:**
+I created a `parse_date()` function that attempts multiple common date formats sequentially. For text-based dates such as `7 Jul 2026`, I also created a month mapping dictionary to convert month names into numerical values.
+
+I searched for:
+
+> `python parse multiple date formats datetime.strptime`
+
+I rejected using `dateutil.parser` because I wanted explicit control over the supported formats. This also helped me understand how Python's `datetime.strptime()` works instead of relying entirely on an automatic parser.
+
+---
+
+## Challenge 3: Database Update Conflicts
+
+**Problem:**
+While processing Source 2 after Source 1, I repeatedly encountered `UNIQUE constraint` failures on the email field.
+
+**What I tried first:**
+My update logic appeared correct because I was checking whether a matching record already existed before updating it. However, the database still produced conflicts.
+
+**How I got unstuck:**
+I realized that I was attempting to update the `email` and `phone` fields even when those values were already correct. Since these columns have `UNIQUE` constraints, unnecessary updates could trigger conflicts.
+
+I changed the logic so that when a matching record already exists, I only update the non-unique fields that actually need to be changed.
+
+I searched for:
+
+> `sqlite update ignore unique constraint`
+
+I rejected using complex database `TRIGGER` solutions because they were unnecessary for this use case. The simpler approach of controlling which fields are updated was sufficient and easier to understand and maintain.
+
 
 ## Video Demo
 A screen recording demonstrating:
