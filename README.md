@@ -19,14 +19,14 @@ consultbae_assignment/
 ├── scripts/                      # Data processing scripts
 │   └── merge_data.py             # Main merge and deduplication script
 ├── automation/                   # Automation workflows
-│   └── n8n_skill_tagging_workflow.json
+│   └── ConsultBae_Skill_Tagging_Automation_FIXED.json
 ├── webapp/                       # Web applications
 │   └── audio_app.py              # Streamlit audio collection app
 ├── consultbae.db                 # SQLite database with merged data
 ├── DATA_QUALITY_REPORT.md        # Detailed data quality analysis
 ├── data_quality_report.txt       # Technical data analysis summary
 ├── requirements.txt              # Python dependencies
-�������������������������������└── README.md                     # This file
+└── README.md                     # This file
 ```
 
 ## Setup Instructions
@@ -80,21 +80,21 @@ Key fields in persons table:
 
 ## Task Completion Status
 
-### ��������� ������� ������� ����� ������� ����� ����� ��� ������� ����� ����� ��� ����� ��� ��� � ������� ����� ����� ��� ����� ��� ��� � ����� ��� ��� � ��� � � ✅ Task 1 - Merge (Core)
+### ✅ Task 1 - Merge (Core)
 - Created SQLite database with deduplication logic
 - Successfully merged 104 raw records into 64 unique persons
 - Implemented multi-field matching (email, phone, name+city)
 - Handled inconsistent data formats, missing values, and duplicates
 - Database file: `consultbae.db`
 
-### ��������� ������� ������� ����� ������� ����� ����� ��� ������� ����� ����� ��� ����� ��� ��� � ������� ����� ����� ��� ����� ��� ��� � ����� ��� ��� � ��� � � ✅ Task 2 - Automation with No-Code/Low-Code Tool (Core)
+### ✅ Task 2 - Automation with No-Code/Low-Code Tool (Core)
 - Created n8n workflow for skill tagging automation using LLM
 - Workflow includes: Cron trigger → Read CSV → Extract skills → LLM categorization (OpenAI) → Add category → Write tagged CSV
-- Saved as: `automation/n8n_skill_tagging_workflow.json`
+- Saved as: `"automation\ConsultBae_Skill_Tagging_Automation_FIXED.json"`
 - JSON structure validated and ready to be imported into n8n (requires n8n installation and OpenAI API key for execution)
 - Note: This is a no-code/low-code solution as required; the workflow can be executed in n8n without writing code
 
-### ��������� ������� ������� ����� ������� ����� ����� ��� ������� ����� ����� ��� ����� ��� ��� � ������� ����� ����� ��� ����� ��� ��� � ����� ��� ��� � ��� � � ✅ Task 3 - Mini Audio Collection App (Core)
+### ✅ Task 3 - Mini Audio Collection App (Core)
 - Built Streamlit web app for audio recording/upload
 - Features: name/phone input, audio recording/upload, metadata extraction
 - Extracts: duration, sample rate, bitrate, loudness (dB), noise estimate
@@ -102,12 +102,12 @@ Key fields in persons table:
 - Includes playback functionality and submission history
 - Located at: `webapp/audio_app.py`
 
-### ��������� ������� ������� ����� ������� ����� ����� ��� ������� ����� ����� ��� ����� ��� ��� � ������� ����� ����� ��� ����� ��� ��� � ����� ��� ��� � ��� � � ✅ Task 4 - Data Issues Report (Core)
+### ✅ Task 4 - Data Issues Report (Core)
 - Comprehensive analysis in `DATA_QUALITY_REPORT.md`
 - Technical summary in `data_quality_report.txt`
 - Covers format inconsistencies, missing values, duplicates, and matching challenges
 
-### ���������� �������� �������� ������ �������� ������ ������ ���� �������� ������ ������ ���� ������ ���� ���� �� �������� ������ ������ ���� ������ ���� ���� �� ������ ���� ���� �� ���� �� �� ⚠��������������������������������������������������������������️ Task 5 - Stretch (Optional)
+### Task 5 - Stretch (Optional)
 - Not attempted due to time constraints
 - Would involve analyzing scalability for 5,000 concurrent users
 
