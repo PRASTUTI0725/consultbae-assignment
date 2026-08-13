@@ -1,0 +1,161 @@
+{
+  "name": "ConsultBae Skill Tagging Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "./data/source1_naukri_applicants.csv",
+        "options": {}
+      },
+      "name": "Read CSV File",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "data",
+        "options": {}
+      },
+      "name": "CSV to JSON",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = [];\nconst allItems = $input.all();\nfor (const item of allItems) {\n  const skill = item.json.skills || '';\n  if (String(skill).trim() !== '') {\n    results.push({\n      json: {\n        skill: skill,\n        email: item.json.email || '',\n        full_name: item.json.full_name || ''\n      }\n    });\n  }\n}\nreturn results;"
+      },
+      "name": "Prepare Skill Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [850, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: \"gpt-3.5-turbo\", temperature: 0.3, max_tokens: 10, messages: [ { role: \"user\", content: `Categorize the following skill into exactly one of these categories: automation-heavy, web-dev, data, design, management, other. Skill: ${$json.skill}. Respond with only the category name, nothing else.` } ] }) }}",
+        "options": {}
+      },
+      "name": "Skill Categorization (LLM)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1050, 300],
+      "credentials": {
+        "openAiApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = [];\nconst responses = $input.all();\nconst originals = $('Prepare Skill Data').all();\nfor (let i = 0; i < responses.length; i++) {\n  let category = 'other';\n  try {\n    category = responses[i].json.choices[0].message.content.trim();\n  } catch (e) {\n    category = 'other';\n  }\n  const original = originals[i] ? originals[i].json : {};\n  results.push({\n    json: {\n      ...original,\n      skill_category: category\n    }\n  });\n}\nreturn results;"
+      },
+      "name": "Add Category",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1250, 300]
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "options": {}
+      },
+      "name": "Convert to CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [1450, 300]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "./data/tagged_skills.csv",
+        "dataPropertyName": "data",
+        "options": {}
+      },
+      "name": "Write Tagged CSV",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [1650, 300]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          { "node": "Read CSV File", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Read CSV File": {
+      "main": [
+        [
+          { "node": "CSV to JSON", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "CSV to JSON": {
+      "main": [
+        [
+          { "node": "Prepare Skill Data", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Prepare Skill Data": {
+      "main": [
+        [
+          { "node": "Skill Categorization (LLM)", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Skill Categorization (LLM)": {
+      "main": [
+        [
+          { "node": "Add Category", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Add Category": {
+      "main": [
+        [
+          { "node": "Convert to CSV", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Convert to CSV": {
+      "main": [
+        [
+          { "node": "Write Tagged CSV", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "id": "consultbae-skill-tagging-workflow"
+}
